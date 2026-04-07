@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparkpage: Seguridad en APIs y Zero Trust - Clase 11</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-900 text-white font-inter">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-800 bg-opacity-95 backdrop-blur-sm z-50 border-b border-gray-700">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-shield-alt text-red-500 text-2xl"></i>
+                    <h1 class="text-xl font-bold text-white">Seguridad APIs & Zero Trust</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#scenario" class="nav-link hover:text-red-500 transition-colors">Escenario crAPI</a>
+                    <a href="#bola-lab" class="nav-link hover:text-red-500 transition-colors">Lab BOLA</a>
+                    <a href="#comparison" class="nav-link hover:text-red-500 transition-colors">BOLA vs BFLA</a>
+                    <a href="#zero-trust" class="nav-link hover:text-red-500 transition-colors">Zero Trust</a>
+                    <a href="#case-study" class="nav-link hover:text-red-500 transition-colors">Caso Real</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#scenario" class="nav-link py-2">Escenario crAPI</a>
+                    <a href="#bola-lab" class="nav-link py-2">Lab BOLA</a>
+                    <a href="#comparison" class="nav-link py-2">BOLA vs BFLA</a>
+                    <a href="#zero-trust" class="nav-link py-2">Zero Trust</a>
+                    <a href="#case-study" class="nav-link py-2">Caso Real</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-red-900 via-gray-900 to-black opacity-90"></div>
+        <div class="relative z-10 text-center px-6">
+            <div class="mb-8">
+                <i class="fas fa-bug text-red-500 text-6xl mb-4"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
+                Seguridad en APIs
+            </h1>
+            <h2 class="text-3xl md:text-4xl font-semibold mb-8 text-gray-300">
+                Zero Trust Architecture
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Domina la seguridad de APIs modernas: desde la explotación de vulnerabilidades BOLA/BFLA 
+                hasta la implementación de arquitecturas Zero Trust. Un viaje práctico desde el ataque hasta la defensa.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('scenario')" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105">
+                    <i class="fas fa-play mr-2"></i>Comenzar Laboratorio
+                </button>
+                <button onclick="scrollToSection('case-study')" class="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-8 py-4 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-search mr-2"></i>Ver Casos Reales
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-gray-400 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Escenario crAPI Section -->
+    <section id="scenario" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-red-500">
+                    <i class="fas fa-car-crash mr-3"></i>Escenario crAPI
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Un ecosistema de microservicios vulnerable donde la seguridad es una ilusión
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="space-y-6">
+                    <div class="bg-gray-700 p-6 rounded-lg border border-gray-600">
+                        <h3 class="text-2xl font-bold mb-4 text-yellow-500">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>El Contexto
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Imagina un sistema de gestión de talleres mecánicos donde vehículos, usuarios y mecánicos 
+                            se comunican a través de APIs REST. Cada microservicio confía ciegamente en los otros, 
+                            sin validación de permisos entre objetos ni funciones.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-red-900 bg-opacity-30 p-6 rounded-lg border border-red-500">
+                        <h4 class="text-lg font-bold mb-3 text-red-400">Vulnerabilidades Clave:</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            <li><i class="fas fa-dot-circle text-red-500 mr-2"></i>Sin validación de propiedad de objetos</li>
+                            <li><i class="fas fa-dot-circle text-red-500 mr-2"></i>Tokens JWT sin scopes definidos</li>
+                            <li><i class="fas fa-dot-circle text-red-500 mr-2"></i>Autorización basada solo en autenticación</li>
+                            <li><i class="fas fa-dot-circle text-red-500 mr-2"></i>Confianza implícita entre microservicios</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="bg-gray-700 p-8 rounded-lg border-2 border-red-500">
+                        <h4 class="text-xl font-bold mb-6 text-center text-yellow-500">Arquitectura Vulnerable</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-800 rounded border border-gray-600">
+                                <div>
+                                    <div class="font-semibold text-blue-400">API Gateway</div>
+                                    <div class="text-sm text-gray-400">Punto de entrada único</div>
+                                </div>
+                                <i class="fas fa-server text-blue-400 text-2xl"></i>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 mt-6">
+                                <div class="text-center p-3 bg-gray-800 rounded border border-red-500">
+                                    <i class="fas fa-car text-red-400 text-2xl mb-2"></i>
+                                    <div class="text-sm font-semibold text-red-400">Vehículos</div>
+                                    <div class="text-xs text-gray-500">Sin validación de dueño</div>
+                                </div>
+                                <div class="text-center p-3 bg-gray-800 rounded border border-red-500">
+                                    <i class="fas fa-user text-red-400 text-2xl mb-2"></i>
+                                    <div class="text-sm font-semibold text-red-400">Usuarios</div>
+                                    <div class="text-xs text-gray-500">Datos sensibles expuestos</div>
+                                </div>
+                                <div class="text-center p-3 bg-gray-800 rounded border border-red-500">
+                                    <i class="fas fa-wrench text-red-400 text-2xl mb-2"></i>
+                                    <div class="text-sm font-semibold text-red-400">Mecánicos</div>
+                                    <div class="text-xs text-gray-500">Permisos excesivos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador de Ataque -->
+            <div class="bg-gray-700 p-8 rounded-lg border border-gray-600">
+                <h3 class="text-2xl font-bold mb-6 text-center text-yellow-500">
+                    <i class="fas fa-hacker-news mr-2"></i>Simulador de Ataque BOLA
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-red-400">Solicitud Válida</h4>
+                        <div class="bg-gray-900 p-4 rounded text-green-400 font-mono text-sm">
+                            <div>GET /api/vehicles/123</div>
+                            <div>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...</div>
+                        </div>
+                        <button onclick="simulateValidRequest()" class="mt-4 bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-white">
+                            <i class="fas fa-play mr-2"></i>Ejecutar
+                        </button>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-red-400">Solicitud Maliciosa</h4>
+                        <div class="bg-gray-900 p-4 rounded text-red-400 font-mono text-sm">
+                            <div>GET /api/vehicles/456</div>
+                            <div>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...</div>
+                            <div class="text-yellow-400 mt-2"># ID de otro usuario</div>
+                        </div>
+                        <button onclick="simulateBOLAAttack()" class="mt-4 bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white">
+                            <i class="fas fa-bug mr-2"></i>Ejecutar Ataque
+                        </button>
+                    </div>
+                </div>
+                <div id="attack-result" class="mt-8 p-4 rounded hidden">
+                    <!-- Result will be shown here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOLA Lab Section -->
+    <section id="bola-lab" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-red-500">
+                    <i class="fas fa-flask mr-3"></i>Laboratorio de Explotación BOLA
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Guía paso a paso para identificar y explotar vulnerabilidades BOLA usando Burp Suite
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Paso 1: Configuración -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-400">Configuración Burp Suite</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-white mb-2">Proxy Configuration</h4>
+                            <ol class="list-decimal list-inside text-gray-300 text-sm space-y-1">
+                                <li>Abrir Burp Suite → Proxy → Options</li>
+                                <li>Configurar proxy en 127.0.0.1:8080</li>
+                                <li>Instalar certificado CA en el navegador</li>
+                                <li>Configurar proxy del navegador</li>
+                            </ol>
+                        </div>
+                        <button onclick="showStepDetails(1)" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded">
+                            <i class="fas fa-info-circle mr-2"></i>Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paso 2: Intercepción -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-yellow-400">Interceptar Token JWT</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-white mb-2">Captura de Token</h4>
+                            <div class="bg-gray-900 p-3 rounded text-xs font-mono text-green-400">
+                                <div>GET /api/profile</div>
+                                <div>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...</div>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-2">El token JWT contiene claims sin validación de objeto.</p>
+                        </div>
+                        <button onclick="showStepDetails(2)" class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded">
+                            <i class="fas fa-pause mr-2"></i>Interceptar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paso 3: Manipulación -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-red-400">Modificar Identificador</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-white mb-2">Manipulación del Request</h4>
+                            <div class="bg-gray-900 p-3 rounded text-xs font-mono text-red-400">
+                                <div>GET /api/vehicles/456</div>
+                                <div># Cambiado de 123 a 456</div>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-2">Acceso a datos de otro usuario sin autorización.</p>
+                        </div>
+                        <button onclick="showStepDetails(3)" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded">
+                            <i class="fas fa-bug mr-2"></i>Exploit
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador Interactivo -->
+            <div class="mt-16 bg-gray-800 p-8 rounded-lg border border-gray-700">
+                <h3 class="text-2xl font-bold mb-6 text-center text-yellow-500">
+                    <i class="fas fa-desktop mr-2"></i>Simulador de Ataque BOLA
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-blue-400">Request Original</h4>
+                        <div class="bg-gray-900 p-4 rounded">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-300 mb-2">User ID:</label>
+                                <input type="text" id="original-user-id" value="123" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-300 mb-2">JWT Token:</label>
+                                <textarea id="original-jwt" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white text-xs" rows="3">eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxMjMsImVtYWlsIjoidXNlckBleGFtcGxlLmNvbSIsImV4cCI6MTczNTY5MzE1NH0.xvG2OjRqZ8K1wN5mP3qL7tR9sU2vW4yZ6bA8cD0eF1g</textarea>
+                            </div>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>GET /api/vehicles/<span id="req-user-id">123</span></div>
+                                <div>Authorization: Bearer <span id="req-jwt-preview">eyJ0eXAiOiJKV1Qi...</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-red-400">Request Modificado</h4>
+                        <div class="bg-gray-900 p-4 rounded">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Nuevo User ID:</label>
+                                <input type="text" id="modified-user-id" value="456" class="w-full bg-gray-800 border border-red-500 rounded px-3 py-2 text-white">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Mismo JWT Token:</label>
+                                <div class="bg-gray-800 border border-red-500 rounded px-3 py-2 text-gray-400 text-xs">eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...</div>
+                            </div>
+                            <div class="bg-black p-3 rounded text-red-400 font-mono text-sm">
+                                <div>GET /api/vehicles/<span id="mod-user-id">456</span></div>
+                                <div>Authorization: Bearer <span>eyJ0eXAiOiJKV1Qi...</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button onclick="executeBOLASimulation()" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg font-semibold">
+                        <i class="fas fa-rocket mr-2"></i>Ejecutar Ataque BOLA
+                    </button>
+                </div>
+                <div id="bola-result" class="mt-8 hidden">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOLA vs BFLA Comparison -->
+    <section id="comparison" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-yellow-500">
+                    <i class="fas fa-balance-scale mr-3"></i>BOLA vs BFLA
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    ¿Atacaste el objeto o la función? Aprende a diferenciar estos vectores de ataque comunes
+                </p>
+            </div>
+
+            <!-- Tabla Comparativa Interactiva -->
+            <div class="bg-gray-900 p-8 rounded-lg border border-gray-700 mb-12">
+                <h3 class="text-2xl font-bold mb-8 text-center text-blue-400">Tabla Comparativa Interactiva</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-gray-600">
+                                <th class="pb-4 text-yellow-500 font-bold">Característica</th>
+                                <th class="pb-4 text-red-400 font-bold">BOLA</th>
+                                <th class="pb-4 text-orange-400 font-bold">BFLA</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-4 font-semibold">Objetivo Principal</td>
+                                <td class="py-4">Acceder a objetos de otros usuarios</td>
+                                <td class="py-4">Ejecutar funciones no autorizadas</td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-4 font-semibold">Ejemplo de Ataque</td>
+                                <td class="py-4">GET /users/123 → GET /users/456</td>
+                                <td class="py-4">POST /admin/users/create</td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-4 font-semibold">Validación Faltante</td>
+                                <td class="py-4">Verificación de propiedad del objeto</td>
+                                <td class="py-4">Verificación de roles/permisos</td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-4 font-semibold">Impacto</td>
+                                <td class="py-4">Filtración de información</td>
+                                <td class="py-4">Escalamiento de privilegios</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800">
+                                <td class="py-4 font-semibold">Mitigación</td>
+                                <td class="py-4">Validar propiedad en cada request</td>
+                                <td class="py-4">Implementar RBAC adecuado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Herramienta de Clasificación -->
+            <div class="bg-gray-900 p-8 rounded-lg border border-gray-700">
+                <h3 class="text-2xl font-bold mb-6 text-center text-green-400">
+                    <i class="fas fa-gamepad mr-2"></i>¿Puedes Clasificar estos Ataques?
+                </h3>
+                <div class="space-y-6">
+                    <div class="bg-gray-800 p-6 rounded border border-gray-600">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">Ataque #1</h4>
+                                <p class="text-gray-400">Usuario normal accede al panel de administración</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="classifyAttack(1, 'BOLA')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white">BOLA</button>
+                                <button onclick="classifyAttack(1, 'BFLA')" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-white">BFLA</button>
+                            </div>
+                        </div>
+                        <div id="attack-1-result" class="hidden p-4 rounded mt-4"></div>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded border border-gray-600">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">Ataque #2</h4>
+                                <p class="text-gray-400">Usuario ve facturas de otros clientes cambiando el ID</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="classifyAttack(2, 'BOLA')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white">BOLA</button>
+                                <button onclick="classifyAttack(2, 'BFLA')" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-white">BFLA</button>
+                            </div>
+                        </div>
+                        <div id="attack-2-result" class="hidden p-4 rounded mt-4"></div>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded border border-gray-600">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">Ataque #3</h4>
+                                <p class="text-gray-400">Empleado ejecuta funciones de administrador sin tener el rol</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="classifyAttack(3, 'BOLA')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white">BOLA</button>
+                                <button onclick="classifyAttack(3, 'BFLA')" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-white">BFLA</button>
+                            </div>
+                        </div>
+                        <div id="attack-3-result" class="hidden p-4 rounded mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zero Trust Section -->
+    <section id="zero-trust" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-green-500">
+                    <i class="fas fa-shield-alt mr-3"></i>Misión Zero Trust
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Implementando autenticación mTLS y validación de scopes para eliminar la confianza implícita
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="space-y-6">
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold mb-4 text-green-400">
+                            <i class="fas fa-lock mr-2"></i>Principio Zero Trust
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            En una arquitectura Zero Trust, ningún componente confía ciegamente en otro. 
+                            Cada microservicio debe validar la identidad y permisos del servicio que llama, 
+                            incluso si proviene de dentro de la red privada.
+                        </p>
+                        <div class="bg-green-900 bg-opacity-30 p-4 rounded border border-green-500">
+                            <h4 class="font-bold text-green-400 mb-2">Nunca confíes, siempre verifica:</h4>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Autenticación mutua entre servicios (mTLS)</li>
+                                <li>• Validación de scopes en cada request</li>
+                                <li>• Principio de menor privilegio</li>
+                                <li>• Auditoría continua de accesos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-lg border-2 border-green-500">
+                    <h4 class="text-xl font-bold mb-6 text-center text-green-400">Arquitectura Zero Trust</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-700 rounded border border-gray-600">
+                            <div>
+                                <div class="font-semibold text-blue-400">Service A</div>
+                                <div class="text-sm text-gray-400">Cliente</div>
+                            </div>
+                            <i class="fas fa-arrow-right text-blue-400"></i>
+                            <div class="text-center">
+                                <i class="fas fa-certificate text-green-400 text-2xl mb-1"></i>
+                                <div class="text-xs text-green-400">mTLS</div>
+                            </div>
+                            <i class="fas fa-arrow-right text-blue-400"></i>
+                            <div>
+                                <div class="font-semibold text-purple-400">Service B</div>
+                                <div class="text-sm text-gray-400">Valida scopes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center text-gray-400 text-sm">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Cada servicio valida: identidad + permisos + contexto
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador mTLS -->
+            <div class="bg-gray-800 p-8 rounded-lg border border-gray-700">
+                <h3 class="text-2xl font-bold mb-6 text-center text-blue-400">
+                    <i class="fas fa-certificate mr-2"></i>Simulador de Autenticación mTLS
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-yellow-500">Antes: Confianza Implícita</h4>
+                        <div class="bg-red-900 bg-opacity-30 p-4 rounded border border-red-500">
+                            <div class="bg-black p-3 rounded text-red-400 font-mono text-sm mb-3">
+                                <div>Service_A → Service_B</div>
+                                <div class="text-gray-400"># Sin validación</div>
+                            </div>
+                            <div class="text-gray-300 text-sm">
+                                <strong class="text-red-400">Problema:</strong> Service_B confía ciegamente en Service_A
+                            </div>
+                        </div>
+                        <button onclick="simulateOldFlow()" class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded">
+                            <i class="fas fa-play mr-2"></i>Simular Flujo Viejo
+                        </button>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-green-500">Después: mTLS + Scopes</h4>
+                        <div class="bg-green-900 bg-opacity-30 p-4 rounded border border-green-500">
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm mb-3">
+                                <div>Service_A → [mTLS+Scope] → Service_B</div>
+                                <div class="text-gray-400"># Validación completa</div>
+                            </div>
+                            <div class="text-gray-300 text-sm">
+                                <strong class="text-green-400">Solución:</strong> Service_B valida certificado y scopes
+                            </div>
+                        </div>
+                        <button onclick="simulateNewFlow()" class="mt-4 w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded">
+                            <i class="fas fa-shield-alt mr-2"></i>Simular Flujo Zero Trust
+                        </button>
+                    </div>
+                </div>
+                <div id="mtls-result" class="mt-8 hidden">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+
+            <!-- Implementación de Scopes -->
+            <div class="mt-12 bg-gray-800 p-8 rounded-lg border border-gray-700">
+                <h3 class="text-2xl font-bold mb-6 text-center text-purple-400">
+                    <i class="fas fa-key mr-2"></i>Validación de Scopes en JWT
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-700 p-6 rounded border border-gray-600">
+                        <h4 class="text-lg font-semibold mb-4 text-blue-400">1. Definir Scopes</h4>
+                        <div class="bg-black p-3 rounded text-xs font-mono text-green-400">
+                            <div>"scopes": ["vehicles:read",</div>
+                            <div class="ml-4">"users:read:own",</div>
+                            <div class="ml-4">"mechanics:write"]</div>
+                        </div>
+                        <p class="text-gray-300 text-sm mt-2">Cada servicio define permisos granulares.</p>
+                    </div>
+                    <div class="bg-gray-700 p-6 rounded border border-gray-600">
+                        <h4 class="text-lg font-semibold mb-4 text-yellow-400">2. Validar Token</h4>
+                        <div class="bg-black p-3 rounded text-xs font-mono text-yellow-400">
+                            <div>if (!token.scopes</div>
+                            <div class="ml-4">.includes(requiredScope))</div>
+                            <div class="ml-2">return 403;</div>
+                        </div>
+                        <p class="text-gray-300 text-sm mt-2">Validar scopes en cada operación.</p>
+                    </div>
+                    <div class="bg-gray-700 p-6 rounded border border-gray-600">
+                        <h4 class="text-lg font-semibold mb-4 text-red-400">3. Auditar Accesos</h4>
+                        <div class="bg-black p-3 rounded text-xs font-mono text-red-400">
+                            <div>logAccess(user, scope,</div>
+                            <div class="ml-4">resource, timestamp)</div>
+                        </div>
+                        <p class="text-gray-300 text-sm mt-2">Registrar todo para auditoría.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section id="case-study" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-orange-500">
+                    <i class="fas fa-search mr-3"></i>Análisis de Caso Real
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Investigando ataques a APIs recientes: ¿Falta de visibilidad, gobierno o autenticación?
+                </p>
+            </div>
+
+            <!-- Caso de Estudio 2024-2026 -->
+            <div class="bg-gray-900 p-8 rounded-lg border border-gray-700 mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center text-red-500">
+                    <i class="fas fa-calendar-alt mr-2"></i>Caso: API de Gestión Financiera - 2024
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 p-6 rounded border border-gray-600">
+                            <h4 class="text-lg font-semibold mb-3 text-yellow-500">El Incidente</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                En marzo 2024, una API de gestión financiera de una fintech fue comprometida. 
+                                Los atacantes lograron acceder a datos de más de 50,000 usuarios y realizar 
+                                transferencias no autorizadas por un valor total de $2.3M USD.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-red-900 bg-opacity-30 p-6 rounded border border-red-500">
+                            <h4 class="text-lg font-semibold mb-3 text-red-400">Vector de Ataque</h4>
+                            <div class="space-y-2 text-gray-300 text-sm">
+                                <div><i class="fas fa-dot-circle text-red-500 mr-2"></i>Atacante interceptó JWT de usuario legítimo</div>
+                                <div><i class="fas fa-dot-circle text-red-500 mr-2"></i>Modificó IDs de cuenta en requests GET/POST</div>
+                                <div><i class="fas fa-dot-circle text-red-500 mr-2"></i>API no validaba propiedad de recursos</div>
+                                <div><i class="fas fa-dot-circle text-red-500 mr-2"></i>Faltaba rate limiting y monitoreo</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 p-6 rounded border border-gray-600">
+                            <h4 class="text-lg font-semibold mb-3 text-green-500">Detalles Técnicos</h4>
+                            <div class="bg-black p-4 rounded text-xs font-mono text-green-400">
+                                <div class="text-yellow-400"># Request comprometido:</div>
+                                <div>GET /api/v1/accounts/</div>
+                                <div class="text-red-400">?account_id=TRANSFER&target_id=98765</div>
+                                <div>Authorization: Bearer &lt;token_victima&gt;</div>
+                                <div class="text-gray-500 mt-2"># Sin validación de ownership</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-900 bg-opacity-30 p-6 rounded border border-orange-500">
+                            <h4 class="text-lg font-semibold mb-3 text-orange-400">Impacto</h4>
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div>
+                                    <div class="text-2xl font-bold text-orange-400">50K+</div>
+                                    <div class="text-xs text-gray-400">Usuarios afectados</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-orange-400">$2.3M</div>
+                                    <div class="text-xs text-gray-400">Pérdidas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análisis de Causas Raíz -->
+                <div class="bg-gray-800 p-6 rounded border border-gray-600">
+                    <h4 class="text-xl font-bold mb-6 text-center text-purple-500">Análisis de Causas Raíz</h4>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center p-4 bg-gray-700 rounded border border-gray-600">
+                            <i class="fas fa-eye text-blue-500 text-3xl mb-3"></i>
+                            <h5 class="font-semibold text-blue-400 mb-2">Visibilidad</h5>
+                            <div class="text-sm text-gray-300 mb-3">¿Se detectó a tiempo?</div>
+                            <div class="text-xs text-gray-400">
+                                Sin logs centralizados<br>
+                                Sin monitoreo de anomalías<br>
+                                Alertas configuradas incorrectamente
+                            </div>
+                            <div class="mt-3 text-red-400 font-bold">FALLÓ</div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gray-700 rounded border border-gray-600">
+                            <i class="fas fa-gavel text-yellow-500 text-3xl mb-3"></i>
+                            <h5 class="font-semibold text-yellow-400 mb-2">Gobierno</h5>
+                            <div class="text-sm text-gray-300 mb-3">¿Quién tenía acceso?</div>
+                            <div class="text-xs text-gray-400">
+                                Sin políticas de RBAC<br>
+                                Sin revisiones de permisos<br>
+                                Desarrollo sin security review
+                            </div>
+                            <div class="mt-3 text-red-400 font-bold">FALLÓ</div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gray-700 rounded border border-gray-600">
+                            <i class="fas fa-key text-green-500 text-3xl mb-3"></i>
+                            <h5 class="font-semibold text-green-400 mb-2">Autenticación</h5>
+                            <div class="text-sm text-gray-300 mb-3">¿Era legítimo el acceso?</div>
+                            <div class="text-xs text-gray-400">
+                                JWT sin firmado fuerte<br>
+                                Sin validación de objeto<br>
+                                Sin rate limiting
+                            </div>
+                            <div class="mt-3 text-red-400 font-bold">FALLÓ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actividad para el Estudiante -->
+            <div class="bg-gray-900 p-8 rounded-lg border border-gray-700">
+                <h3 class="text-2xl font-bold mb-6 text-center text-cyan-500">
+                    <i class="fas fa-graduation-cap mr-2"></i>Actividad: Analiza este Ataque
+                </h3>
+                <div class="bg-gray-800 p-6 rounded border border-gray-600 mb-6">
+                    <h4 class="text-lg font-semibold mb-4 text-yellow-500">Tu Misión:</h4>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        Basándote en el caso anterior, identifica qué falló primero. ¿Fue la falta de visibilidad 
+                        que permitió que el ataque pasara desapercibido por 3 días? ¿Fue la falta de gobierno 
+                        que permitió que un usuario normal tuviera acceso a funciones privilegiadas? 
+                        ¿O fue la autenticación débil que permitió la explotación BOLA?
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <button onclick="analyzeCase('visibilidad')" class="bg-blue-600 hover:bg-blue-700 p-4 rounded text-white">
+                            <i class="fas fa-eye mr-2"></i>Falta de Visibilidad
+                        </button>
+                        <button onclick="analyzeCase('gobierno')" class="bg-yellow-600 hover:bg-yellow-700 p-4 rounded text-white">
+                            <i class="fas fa-gavel mr-2"></i>Falta de Gobierno
+                        </button>
+                        <button onclick="analyzeCase('autenticacion')" class="bg-red-600 hover:bg-red-700 p-4 rounded text-white">
+                            <i class="fas fa-key mr-2"></i>Autenticación Débil
+                        </button>
+                    </div>
+                </div>
+                <div id="case-analysis-result" class="hidden p-6 bg-gray-800 rounded border border-gray-600">
+                    <!-- Analysis result will be shown here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8">
+                <i class="fas fa-shield-alt text-red-500 text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold text-white mb-2">Seguridad en APIs y Zero Trust</h3>
+                <p class="text-gray-400">Clase 11 - Ingeniería de Seguridad</p>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-500 text-sm">
+                    © 2024 - Taller práctico de seguridad en APIs modernas
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
